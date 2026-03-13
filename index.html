@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arduino Learn - Curso Interativo de C++</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span>Arduino Learn</span>
+            </div>
+            <nav class="main-nav">
+                <button id="lessonsBtn" class="nav-btn active">📚 Lições</button>
+                <button id="sandboxBtn" class="nav-btn">🔧 Sandbox</button>
+            </nav>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+                <span id="progressText">0/20</span>
+            </div>
+        </header>
+
+        <!-- Container Principal -->
+        <main class="main-container">
+            <!-- Painel de Lições (Esquerda) -->
+            <aside class="lessons-panel" id="lessonsPanel">
+                <div class="lessons-header">
+                    <h2>📖 Curso de C++ Arduino</h2>
+                </div>
+                <div class="lessons-list" id="lessonsList"></div>
+            </aside>
+
+            <!-- IDE Simulada (Centro) -->
+            <section class="ide-panel">
+                <!-- Toolbar da IDE -->
+                <div class="ide-toolbar">
+                    <button id="verifyBtn" class="ide-btn" title="Verificar">
+                        <span class="icon">✓</span> Verificar
+                    </button>
+                    <button id="uploadBtn" class="ide-btn primary" title="Executar">
+                        <span class="icon">▶</span> Executar
+                    </button>
+                    <button id="resetBtn" class="ide-btn" title="Resetar">
+                        <span class="icon">↺</span> Resetar
+                    </button>
+                    <div class="ide-title" id="ideTitle">sketch.ino</div>
+                </div>
+
+                <!-- Editor de Código -->
+                <div class="code-editor-container">
+                    <div class="line-numbers" id="lineNumbers"></div>
+                    <textarea id="codeEditor" spellcheck="false" placeholder="// Escreva seu código aqui..."></textarea>
+                </div>
+
+                <!-- Tabs de Output -->
+                <div class="output-tabs">
+                    <button class="tab-btn active" data-tab="serial">📟 Serial Monitor</button>
+                    <button class="tab-btn" data-tab="console">📋 Console</button>
+                </div>
+
+                <!-- Output Panels -->
+                <div class="output-panel">
+                    <div id="serialMonitor" class="output-content active">
+                        <div class="serial-output" id="serialOutput"></div>
+                        <div class="serial-input-container">
+                            <input type="text" id="serialInput" placeholder="Enviar para Serial...">
+                            <button id="serialSendBtn">Enviar</button>
+                        </div>
+                    </div>
+                    <div id="consolePanel" class="output-content">
+                        <div id="consoleOutput"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Simulador Arduino (Direita) -->
+            <aside class="simulator-panel">
+                <div class="simulator-header">
+                    <h3>🔌 Arduino Uno</h3>
+                    <div class="sim-status" id="simStatus">⏸️ Parado</div>
+                </div>
+
+                <!-- Placa Arduino Visual -->
+                <div class="arduino-board" id="arduinoBoard">
+                    <!-- LEDs -->
+                    <div class="component led-builtin" id="led13">
+                        <div class="led" data-pin="13"></div>
+                        <span class="label">LED 13</span>
+                    </div>
+
+                    <!-- LEDs externos -->
+                    <div class="external-leds">
+                        <div class="led-row">
+                            <div class="led-item">
+                                <div class="led external" id="led2" data-pin="2" data-color="red"></div>
+                                <span>D2</span>
+                            </div>
+                            <div class="led-item">
+                                <div class="led external" id="led3" data-pin="3" data-color="yellow"></div>
+                                <span>D3</span>
+                            </div>
+                            <div class="led-item">
+                                <div class="led external" id="led4" data-pin="4" data-color="green"></div>
+                                <span>D4</span>
+                            </div>
+                            <div class="led-item">
+                                <div class="led external" id="led5" data-pin="5" data-color="blue"></div>
+                                <span>D5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botões -->
+                    <div class="buttons-row">
+                        <div class="button-item">
+                            <button class="sim-button" id="btn6" data-pin="6">BTN</button>
+                            <span>D6</span>
+                        </div>
+                        <div class="button-item">
+                            <button class="sim-button" id="btn7" data-pin="7">BTN</button>
+                            <span>D7</span>
+                        </div>
+                    </div>
+
+                    <!-- Potenciômetro -->
+                    <div class="potentiometer-container">
+                        <label>Potenciômetro (A0)</label>
+                        <input type="range" id="potA0" min="0" max="1023" value="512">
+                        <span id="potA0Value">512</span>
+                    </div>
+
+                    <!-- Display LCD Simulado -->
+                    <div class="lcd-display" id="lcdDisplay">
+                        <div class="lcd-row" id="lcdRow0">________________</div>
+                        <div class="lcd-row" id="lcdRow1">________________</div>
+                    </div>
+
+                    <!-- Servo -->
+                    <div class="servo-container">
+                        <label>Servo (D9)</label>
+                        <div class="servo-visual">
+                            <div class="servo-arm" id="servoArm"></div>
+                        </div>
+                        <span id="servoAngle">90°</span>
+                    </div>
+                </div>
+
+                <!-- Info da Lição -->
+                <div class="lesson-info" id="lessonInfo">
+                    <h4 id="lessonTitle">Selecione uma lição</h4>
+                    <div id="lessonDescription"></div>
+                    <div class="lesson-objectives" id="lessonObjectives"></div>
+                </div>
+
+                <!-- Botões de Navegação -->
+                <div class="lesson-nav">
+                    <button id="prevLesson" class="nav-lesson-btn" disabled>← Anterior</button>
+                    <button id="checkSolution" class="check-btn">✓ Verificar Solução</button>
+                    <button id="nextLesson" class="nav-lesson-btn">Próxima →</button>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="lessons.js"></script>
+    <script src="simulator.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
